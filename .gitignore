@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+.ipynb_checkpoints/
+Archives/
+
+tk_cascading_forms/
+
+*.egg-info
+
+# Virtual environments
+.venv
+
+*.csv
+*.db
+
