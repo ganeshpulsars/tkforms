@@ -65,8 +65,15 @@ def create_dynamic_form(form_type="mainform"):
                     self.mnuMenubar.add_command(label="Test", command=self.test_method)
 
                 # Main Frames --------------------------------------------------
-                self.frmBody = tk.Frame(self, width=self.width, height=self.height - self.footer_height, bg="lightblue")
-                self.frmFooter = tk.Frame(self, width=self.width, height=self.footer_height, bg="green")
+                self.frmBody = tk.Frame(
+                    self,
+                    width=self.width,
+                    height=self.height - self.footer_height,
+                    bg="lightblue",
+                )
+                self.frmFooter = tk.Frame(
+                    self, width=self.width, height=self.footer_height, bg="green"
+                )
 
                 self.frmBody.grid(column=1, row=1, sticky="nesw", padx=10, pady=10)
                 self.frmFooter.grid(column=1, row=2, sticky="ew")
@@ -74,18 +81,32 @@ def create_dynamic_form(form_type="mainform"):
                 self.rowconfigure(1, weight=1)
 
                 # Frame Body components ----------------------------------------
-                self.right_width = int(self.width / 2) if self.right_width is None else self.right_width
+                self.right_width = (
+                    int(self.width / 2)
+                    if self.right_width is None
+                    else self.right_width
+                )
                 self.left_width = self.width - self.right_width
-                self.frmLeft = tk.Frame(self.frmBody, width=self.left_width, bg="yellow")
-                self.frmRight = tk.Frame(self.frmBody, width=self.right_width, bg="green")
-                self.frmLeft.grid(column=1, row=1, sticky="wnes")
-                self.frmRight.grid(column=2, row=1, sticky="wnes")
-                self.frmBody.columnconfigure(1, weight=1)
+                self.frmLeft = tk.Frame(
+                    self.frmBody, width=self.left_width, bg="yellow"
+                )
+                self.frmRight = tk.Frame(
+                    self.frmBody, width=self.right_width, bg="green"
+                )
+                self.frmLeft.grid(column=0, row=1, sticky="wnes")
+                self.frmRight.grid(column=1, row=1, sticky="wnes")
+                self.frmBody.columnconfigure(0, weight=1)
                 self.frmBody.rowconfigure(1, weight=1)
 
                 # Footer widgets -----------------------------------------------
                 # Status message
-                self.lblStatus = tk.Label(self.frmFooter, anchor="w", width=int(self.width / 2), textvariable=self._status_message, bg="pink")
+                self.lblStatus = tk.Label(
+                    self.frmFooter,
+                    anchor="w",
+                    width=int(self.width / 2),
+                    textvariable=self._status_message,
+                    bg="pink",
+                )
                 self.lblStatus.grid(column=1, row=1, sticky="ew")
                 self.status_message = "Welcome to MainFrame"
 
@@ -108,7 +129,14 @@ def create_dynamic_form(form_type="mainform"):
             except Exception as e:
                 raise e
 
-        def add_Entry_widget(self, parent, label_text: str, row: int, label_column: int = 1, entry_column: int = None):
+        def add_Entry_widget(
+            self,
+            parent,
+            label_text: str,
+            row: int,
+            label_column: int = 1,
+            entry_column: int = None,
+        ):
             # label_column and entry_column parameters not tested yet
             label = tk.Label(parent, text=label_text)
             label.grid(column=label_column, row=row, padx=2, pady=2, sticky="e")
@@ -120,18 +148,15 @@ def create_dynamic_form(form_type="mainform"):
 
         def add_logbox(self, parent):
             try:
-                # self.txtLogbox = ScrolledText(parent, wrap="word")
-                self.txtLogbox = LogBox(parent, wrap="word")
-                self.txtLogbox.grid(column=0, row=0, sticky="wnes")
+                # self.txtLogbox = LogBox(parent, wrap="word")
+                # self.txtLogbox.grid(column=0, row=0, sticky="wnes")
 
+                txtLogbox = LogBox(parent, wrap="word")
+                txtLogbox.grid(column=0, row=0, sticky="wnes")
                 parent.columnconfigure(0, weight=1)
                 parent.rowconfigure(0, weight=1)
 
-                # self.txtLogbox.tag_configure("highlight", background="yellow")
-                # self.txtLogbox.tag_configure("error", foreground="red")
-                # self.txtLogbox.tag_configure("warning", foreground="orange")
-                # self.txtLogbox.tag_configure("success", foreground="green")
-
+                return txtLogbox
             except Exception as e:
                 raise e
 
@@ -146,36 +171,39 @@ def create_dynamic_form(form_type="mainform"):
 
         def add_controlbox(self, parent):
             try:
-                self.frmControlbox = tk.Frame(parent, width=self.right_width)
-                self.frmControlbox.grid(column=1, row=1, sticky="wnes")
+                Controlbox = tk.Frame(parent, width=self.right_width)
+                Controlbox.grid(column=1, row=1, sticky="wnes")
 
                 parent.columnconfigure(1, weight=1)
                 parent.rowconfigure(1, weight=1)
+                return Controlbox
             except Exception as e:
                 raise e
 
         def add_controlPlate(self, parent):
             try:
                 parent.grid_propagate(False)
-                parent.rowconfigure(0, weight=1)  # TODO: MG: See if this has to be moved out
+                parent.rowconfigure(
+                    0, weight=1
+                )  # TODO: MG: See if this has to be moved out
                 parent.rowconfigure(2, weight=3)
 
-                self.frmControlPlate = tk.Frame(parent, padx=15, pady=15)
+                frmControlPlate = tk.Frame(parent, padx=15, pady=15)
                 # self.frmControlPlate.config(bg="yellow")
-                self.frmControlPlate.grid(column=0, row=1, sticky="ew")
-
-                # tk.Button(self.frmControlPlate, text="Test Button").grid(column=1, row=1)
+                frmControlPlate.grid(column=0, row=1, sticky="ew")
+                return frmControlPlate
             except Exception as e:
                 raise e
 
         def add_imagebox(self, parent):
             try:
                 # self.imagebox = tk.Canvas(parent, bg="grey90")
-                self.imagebox = ImageBox(parent, bg="grey90")
-                self.imagebox.grid(row=0, column=0, sticky="nswe")
+                imagebox = ImageBox(parent, bg="grey90")
+                imagebox.grid(row=0, column=0, sticky="nswe")
 
                 parent.columnconfigure(0, weight=1)
                 parent.rowconfigure(0, weight=1)
+                return imagebox
             except Exception as e:
                 raise e
 
@@ -185,7 +213,9 @@ def create_dynamic_form(form_type="mainform"):
                     self.destroy()  # Delete this after development is over
                     return
                 # Calling of any clean-up function goes here
-                answer = askyesno(title="Confirmation", message="Are you sure that you want to quit?")
+                answer = askyesno(
+                    title="Confirmation", message="Are you sure that you want to quit?"
+                )
                 if answer:
                     self.destroy()
             except Exception as e:
@@ -322,7 +352,9 @@ class ImageBox(tk.Canvas):
         try:
             # Respond to Linux (event.num) or Windows (event.delta) wheel event
             if event.num == 5 or event.delta == -120:  # scroll down
-                if (self._zoom_factor - self._zoom_delta) <= 1.0e-10:  # cannot zoom down further
+                if (
+                    self._zoom_factor - self._zoom_delta
+                ) <= 1.0e-10:  # cannot zoom down further
                     return
                 self._zoom_factor -= self._zoom_delta
                 self.show_image()
@@ -366,7 +398,9 @@ class ImageBox(tk.Canvas):
                 self._zoom_factor = self.optimal_zoom_factor
             new_width = int(width * self._zoom_factor)
             new_height = int(height * self._zoom_factor)
-            self._zoomed_image = self.image.resize((new_width, new_height), Image.LANCZOS)
+            self._zoomed_image = self.image.resize(
+                (new_width, new_height), Image.LANCZOS
+            )
             self.configure(scrollregion=self.get_scrollregion(new_width, new_height))
             return self._zoomed_image
         except Exception as e:
@@ -402,7 +436,9 @@ class ImageBox(tk.Canvas):
             y = self.winfo_height()
             if self._image_id:
                 self.delete(self._image_id)
-            self._image_id = self.create_image(int(x / 2), int(y / 2), image=self.imagetk, anchor="center")
+            self._image_id = self.create_image(
+                int(x / 2), int(y / 2), image=self.imagetk, anchor="center"
+            )
         except Exception as e:
             raise e
 
