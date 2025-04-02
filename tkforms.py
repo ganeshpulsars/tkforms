@@ -146,12 +146,13 @@ def create_dynamic_form(form_type="mainform"):
 
             return label, entry
 
-        def add_logbox(self, parent):
+        def add_logbox(self, parent, **kwargs):
             try:
-                # self.txtLogbox = LogBox(parent, wrap="word")
-                # self.txtLogbox.grid(column=0, row=0, sticky="wnes")
+                # set "wrap" to "word" if not already set
+                kwargs["wrap"] = kwargs.get("wrap", "word")
 
-                txtLogbox = LogBox(parent, wrap="word")
+                # txtLogbox = LogBox(parent, wrap="word", width=40)
+                txtLogbox = LogBox(parent, **kwargs)
                 txtLogbox.grid(column=0, row=0, sticky="wnes")
                 parent.columnconfigure(0, weight=1)
                 parent.rowconfigure(0, weight=1)
