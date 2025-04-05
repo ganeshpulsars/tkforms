@@ -476,6 +476,9 @@ class CustomEntry(ttk.Entry):
         self.delete("0", "end")
         self.insert("0", value)
 
+    def clear(self):
+        self.delete("0", "end")
+
 
 if __name__ == "__main__":
     frm = MainForm()
