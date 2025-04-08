@@ -8,6 +8,8 @@ import tkintermapview
 class MapBox(tkintermapview.TkinterMapView):
     def __init__(self, parent, **kwargs):
         super().__init__(parent, **kwargs)
+        self.add_right_click_menu_command(label="Satellite view", command=self.set_satellite_view, pass_coords=False)
+        self.add_right_click_menu_command(label="Normal view", command=self.set_normal_view, pass_coords=False)
 
     @classmethod
     @property
@@ -20,8 +22,21 @@ class MapBox(tkintermapview.TkinterMapView):
             "detailed_hiking",
             "no_labels",
             "swisstopo_map",
+            "openstreetmap",
         ]
         return t_s_list
+
+    def set_satellite_view(self):
+        try:
+            self.set_tile_server("google_satellite")
+        except Exception as e:
+            raise e
+
+    def set_normal_view(self):
+        try:
+            self.set_tile_server("google_normal")
+        except Exception as e:
+            raise e
 
     def get_address(self, lat: float, long: float) -> object:  # TODO: MG: Replace 'object'
         # TODO: MG: Currently giving 403 error. resolve
@@ -48,6 +63,8 @@ class MapBox(tkintermapview.TkinterMapView):
                 super().set_tile_server("https://tiles.wmflabs.org/osm-no-labels/{z}/{x}/{y}.png")  # no labels
             elif tile_server == "swisstopo_map":
                 super().set_tile_server("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg")  # swisstopo map
+            elif tile_server == "openstreetmap":
+                super().set_tile_server("https://a.tile.openstreetmap.org/{z}/{x}/{y}.png")  # OpenStreetMap (default)
             else:
                 super().set_tile_server("https://a.tile.openstreetmap.org/{z}/{x}/{y}.png")  # OpenStreetMap (default)
         except Exception as e:
