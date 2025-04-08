@@ -8,8 +8,20 @@ import tkintermapview
 class MapBox(tkintermapview.TkinterMapView):
     def __init__(self, parent, **kwargs):
         super().__init__(parent, **kwargs)
-        # self.set_tile_server("https://mt0.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}&s=Ga", max_zoom=22)  # google normal
-        # self.set_overlay_tile_server("http://a.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png")  # railway infrastructure
+
+    @classmethod
+    @property
+    def tile_server_options(cls):
+        t_s_list = [
+            "google_normal",
+            "google_satellite",
+            "painting_style",
+            "black_and_white",
+            "detailed_hiking",
+            "no_labels",
+            "swisstopo_map",
+        ]
+        return t_s_list
 
     def get_address(self, lat: float, long: float) -> object:  # TODO: MG: Replace 'object'
         # TODO: MG: Currently giving 403 error. resolve
