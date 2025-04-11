@@ -10,6 +10,7 @@ class MapBox(tkintermapview.TkinterMapView):
         super().__init__(parent, **kwargs)
         self.add_right_click_menu_command(label="Satellite view", command=self.set_satellite_view, pass_coords=False)
         self.add_right_click_menu_command(label="Normal view", command=self.set_normal_view, pass_coords=False)
+        self.add_right_click_menu_command(label="OpenStreetMap view", command=self.set_openstreetmap_view, pass_coords=False)
 
     @classmethod
     @property
@@ -35,6 +36,12 @@ class MapBox(tkintermapview.TkinterMapView):
     def set_normal_view(self):
         try:
             self.set_tile_server("google_normal")
+        except Exception as e:
+            raise e
+
+    def set_openstreetmap_view(self):
+        try:
+            self.set_tile_server("openstreetmap")
         except Exception as e:
             raise e
 
