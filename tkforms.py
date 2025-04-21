@@ -34,7 +34,8 @@ def create_dynamic_form(form_type="mainform"):
             self.height = 400
             self.footer_height = 50
             self.right_width = None
-            self.show_menu_Test = False
+            # self.show_menu_Test = False
+            self.dev_mode = False
 
             self._status_message = tk.StringVar()
 
@@ -42,7 +43,8 @@ def create_dynamic_form(form_type="mainform"):
             self.protocol("WM_DELETE_WINDOW", self.confirm_and_exit)
             self.option_add("*tearOff", False)
 
-            self.in_testing = False
+            # self.in_testing = False
+            self.direct_exit = False
 
         @property
         def status_message(self):
@@ -61,8 +63,14 @@ def create_dynamic_form(form_type="mainform"):
                 self.config(menu=self.mnuMenubar)
 
                 self.mnuMenubar.add_command(label="Exit", command=self.confirm_and_exit)
-                if self.show_menu_Test:
-                    self.mnuMenubar.add_command(label="Test", command=self.test_method)
+
+                if self.dev_mode:
+                    self.mnuDev = tk.Menu(self.mnuMenubar)
+                    self.mnuMenubar.insert_cascade(1, menu=self.mnuDev, label="dev")
+                    self.mnuDev.add_command(label="Test", command=self.test_method)
+
+                # if self.show_menu_Test:
+                #     self.mnuMenubar.add_command(label="Test", command=self.test_method)
 
                 # Main Frames --------------------------------------------------
                 self.frmBody = tk.Frame(
@@ -71,9 +79,7 @@ def create_dynamic_form(form_type="mainform"):
                     height=self.height - self.footer_height,
                     bg="lightblue",
                 )
-                self.frmFooter = tk.Frame(
-                    self, width=self.width, height=self.footer_height, bg="green"
-                )
+                self.frmFooter = tk.Frame(self, width=self.width, height=self.footer_height, bg="green")
 
                 self.frmBody.grid(column=1, row=1, sticky="nesw", padx=10, pady=10)
                 self.frmFooter.grid(column=1, row=2, sticky="ew")
@@ -81,18 +87,10 @@ def create_dynamic_form(form_type="mainform"):
                 self.rowconfigure(1, weight=1)
 
                 # Frame Body components ----------------------------------------
-                self.right_width = (
-                    int(self.width / 2)
-                    if self.right_width is None
-                    else self.right_width
-                )
+                self.right_width = int(self.width / 2) if self.right_width is None else self.right_width
                 self.left_width = self.width - self.right_width
-                self.frmLeft = tk.Frame(
-                    self.frmBody, width=self.left_width, bg="yellow"
-                )
-                self.frmRight = tk.Frame(
-                    self.frmBody, width=self.right_width, bg="green"
-                )
+                self.frmLeft = tk.Frame(self.frmBody, width=self.left_width, bg="yellow")
+                self.frmRight = tk.Frame(self.frmBody, width=self.right_width, bg="green")
                 self.frmLeft.grid(column=0, row=1, sticky="wnes")
                 self.frmRight.grid(column=1, row=1, sticky="wnes")
                 self.frmBody.columnconfigure(0, weight=1)
@@ -184,9 +182,7 @@ def create_dynamic_form(form_type="mainform"):
         def add_controlPlate(self, parent):
             try:
                 parent.grid_propagate(False)
-                parent.rowconfigure(
-                    0, weight=1
-                )  # TODO: MG: See if this has to be moved out
+                parent.rowconfigure(0, weight=1)  # TODO: MG: See if this has to be moved out
                 parent.rowconfigure(2, weight=3)
 
                 frmControlPlate = tk.Frame(parent, padx=15, pady=15)
@@ -210,13 +206,12 @@ def create_dynamic_form(form_type="mainform"):
 
         def confirm_and_exit(self):
             try:
-                if self.in_testing:
+                # if self.in_testing:
+                if self.direct_exit:
                     self.destroy()  # Delete this after development is over
                     return
                 # Calling of any clean-up function goes here
-                answer = askyesno(
-                    title="Confirmation", message="Are you sure that you want to quit?"
-                )
+                answer = askyesno(title="Confirmation", message="Are you sure that you want to quit?")
                 if answer:
                     self.destroy()
             except Exception as e:
@@ -353,9 +348,7 @@ class ImageBox(tk.Canvas):
         try:
             # Respond to Linux (event.num) or Windows (event.delta) wheel event
             if event.num == 5 or event.delta == -120:  # scroll down
-                if (
-                    self._zoom_factor - self._zoom_delta
-                ) <= 1.0e-10:  # cannot zoom down further
+                if (self._zoom_factor - self._zoom_delta) <= 1.0e-10:  # cannot zoom down further
                     return
                 self._zoom_factor -= self._zoom_delta
                 self.show_image()
@@ -399,9 +392,7 @@ class ImageBox(tk.Canvas):
                 self._zoom_factor = self.optimal_zoom_factor
             new_width = int(width * self._zoom_factor)
             new_height = int(height * self._zoom_factor)
-            self._zoomed_image = self.image.resize(
-                (new_width, new_height), Image.LANCZOS
-            )
+            self._zoomed_image = self.image.resize((new_width, new_height), Image.LANCZOS)
             self.configure(scrollregion=self.get_scrollregion(new_width, new_height))
             return self._zoomed_image
         except Exception as e:
@@ -437,9 +428,7 @@ class ImageBox(tk.Canvas):
             y = self.winfo_height()
             if self._image_id:
                 self.delete(self._image_id)
-            self._image_id = self.create_image(
-                int(x / 2), int(y / 2), image=self.imagetk, anchor="center"
-            )
+            self._image_id = self.create_image(int(x / 2), int(y / 2), image=self.imagetk, anchor="center")
         except Exception as e:
             raise e
 
