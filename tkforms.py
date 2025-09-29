@@ -103,7 +103,7 @@ def create_dynamic_form(form_type="mainform"):
                     anchor="w",
                     width=int(self.width / 2),
                     textvariable=self._status_message,
-                    bg="pink",
+                    # bg="pink",
                 )
                 self.lblStatus.grid(column=1, row=1, sticky="ew")
                 self.status_message = "Welcome to MainFrame"
