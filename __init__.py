@@ -8,3 +8,4 @@ from .standalone_message_boxes import show_info  # noqa: F401
 from .standalone_message_boxes import show_error  # noqa: F401
 
 from .inputform import InputForm  # noqa: F401
+from .quick_test_form import QuickTestForm  # noqa: F401
