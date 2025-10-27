@@ -240,10 +240,10 @@ def create_dynamic_form(form_type="mainform"):
             except Exception as e:
                 raise e
 
-        def show_WIP(self, feature="New feature"):
-            tk.messagebox.showinfo("WIP", f"{feature} - Work In Progress")
+            # def show_WIP(self, feature="New feature"):
+            #     tk.messagebox.showinfo("WIP", f"{feature} - Work In Progress")
 
-        def show_exception(self, e: Exception, tb_str: str | None = None, title: str | None = None) -> None:
+            # def show_exception(self, e: Exception, tb_str: str | None = None, title: str | None = None) -> None:
             """
             Displays an exception message dialog using Tkinter's messagebox.
 
@@ -264,18 +264,18 @@ def create_dynamic_form(form_type="mainform"):
                 1. switch on detail only in dev mode
                 2. Copy detail to clipboard/ logbox
             """
-            try:
-                title = type(e).__name__ if title is None else title
-                msgbox = tk.messagebox.Message(default=tk.messagebox.OK, title=title, message=str(e), icon=tk.messagebox.ERROR, detail=tb_str)
-                msgbox.show()
-            except Exception as e:
-                raise e
+            # try:
+            #     title = type(e).__name__ if title is None else title
+            #     msgbox = tk.messagebox.Message(default=tk.messagebox.OK, title=title, message=str(e), icon=tk.messagebox.ERROR, detail=tb_str)
+            #     msgbox.show()
+            # except Exception as e:
+            #     raise e
 
-        def show_error(self, err: str, title: str = "Error") -> None:
-            try:
-                tk.messagebox.showerror(title, err)
-            except Exception as e:
-                raise e
+        # def show_error(self, err: str, title: str = "Error") -> None:
+        #     try:
+        #         tk.messagebox.showerror(title, err)
+        #     except Exception as e:
+        #         raise e
 
     return PlainForm
 
