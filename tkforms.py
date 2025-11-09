@@ -67,7 +67,7 @@ def create_dynamic_form(form_type="mainform"):
                 if self.dev_mode:
                     self.mnuDev = tk.Menu(self.mnuMenubar)
                     self.mnuMenubar.insert_cascade(1, menu=self.mnuDev, label="dev")
-                    self.mnuDev.add_command(label="Test", command=self.test_method)
+                    self.mnuDev.add_command(label="Test Subform", command=self.test_subform)
 
                 # if self.show_menu_Test:
                 #     self.mnuMenubar.add_command(label="Test", command=self.test_method)
@@ -240,7 +240,7 @@ def create_dynamic_form(form_type="mainform"):
             except Exception as e:
                 raise e
 
-        def test_method(self):
+        def test_subform(self):
             try:
                 self.status_message = "Test method triggered"
                 frm = SubForm()
