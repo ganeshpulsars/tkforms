@@ -54,10 +54,8 @@ def create_dynamic_form(form_type="mainform"):
         def status_message(self, message):
             self._status_message.set(message)
 
-        def setup_ui(self):
+        def setup_menu(self):
             try:
-                self.geometry(f"{self.compute_geometry()}")
-
                 # Menu --------------------------------------------------------
                 self.mnuMenubar = tk.Menu(self)
                 self.config(menu=self.mnuMenubar)
@@ -68,6 +66,23 @@ def create_dynamic_form(form_type="mainform"):
                     self.mnuDev = tk.Menu(self.mnuMenubar)
                     self.mnuMenubar.insert_cascade(1, menu=self.mnuDev, label="dev")
                     self.mnuDev.add_command(label="Test Subform", command=self.test_subform)
+            except Exception as e:
+                raise e
+
+        def setup_ui(self):
+            try:
+                self.geometry(f"{self.compute_geometry()}")
+
+                # # Menu --------------------------------------------------------
+                # self.mnuMenubar = tk.Menu(self)
+                # self.config(menu=self.mnuMenubar)
+
+                # self.mnuMenubar.add_command(label="Exit", command=self.confirm_and_exit)
+
+                # if self.dev_mode:
+                #     self.mnuDev = tk.Menu(self.mnuMenubar)
+                #     self.mnuMenubar.insert_cascade(1, menu=self.mnuDev, label="dev")
+                #     self.mnuDev.add_command(label="Test Subform", command=self.test_subform)
 
                 # if self.show_menu_Test:
                 #     self.mnuMenubar.add_command(label="Test", command=self.test_method)
@@ -96,6 +111,23 @@ def create_dynamic_form(form_type="mainform"):
                 self.frmBody.columnconfigure(0, weight=1)
                 self.frmBody.rowconfigure(1, weight=1)
 
+                # # Footer widgets -----------------------------------------------
+                # # Status message
+                # self.lblStatus = tk.Label(
+                #     self.frmFooter,
+                #     anchor="w",
+                #     width=int(self.width / 2),
+                #     textvariable=self._status_message,
+                #     # bg="pink",
+                # )
+                # self.lblStatus.grid(column=1, row=1, sticky="ew")
+                # self.status_message = "Welcome to MainFrame"
+
+            except Exception as e:
+                raise e
+
+        def setup_footer(self):
+            try:
                 # Footer widgets -----------------------------------------------
                 # Status message
                 self.lblStatus = tk.Label(
@@ -107,13 +139,14 @@ def create_dynamic_form(form_type="mainform"):
                 )
                 self.lblStatus.grid(column=1, row=1, sticky="ew")
                 self.status_message = "Welcome to MainFrame"
-
             except Exception as e:
                 raise e
 
         def show(self):
             try:
+                self.setup_menu()
                 self.setup_ui()
+                self.setup_footer()
                 if self.form_type == "mainform":
                     self.mainloop()
             except Exception as e:
